@@ -10,11 +10,17 @@
 
 ## Version History
 
+### Pending Release
+
+### v4.17.0 - 2026-12-25
+
+- :bug: Encode `CenterCode` when it is placed in a request path
+- :arrow_up: Update `@tak-ps/node-safeurl` to v1.11.0 - guards the connect address against DNS rebinding and drops credential headers on a cross-origin redirect
+- :rocket: Pass the tag name to the release workflow through the environment & add a `.dockerignore`
+
 ### v4.16.0
 
 - :arrow_up: Update Core Dependencies
-
-### Pending Release
 
 ### v4.15.1 - 2027-11-17
 

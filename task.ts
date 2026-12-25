@@ -80,7 +80,7 @@ export default class Task extends ETL {
             try {
                 console.log(`ok - requesting ${center.CenterCode}`);
 
-                const url = new URL(`/centers/${center.CenterCode}/incidents`, 'https://snknmqmon6.execute-api.us-west-2.amazonaws.com')
+                const url = new URL(`/centers/${encodeURIComponent(String(center.CenterCode))}/incidents`, 'https://snknmqmon6.execute-api.us-west-2.amazonaws.com')
 
                 const centerres = await fetch(url);
 
