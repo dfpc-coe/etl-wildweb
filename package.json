@@ -8,7 +8,7 @@
     "scripts": {
         "lint": "oxlint --type-aware --deny-warnings --report-unused-disable-directives",
         "build": "tsc --build",
-        "test": "exit 0"
+        "test": "tsx --test test/*.test.ts"
     },
     "author": "Nick Ingalls <nick@ingalls.ca>",
     "license": "ISC",
@@ -16,15 +16,15 @@
         "node": ">= 24"
     },
     "devDependencies": {
-        "@types/xml2js": "^0.4.14",
         "oxlint": "^1.94.0",
         "oxlint-tsgolint": "^7.0.2007",
-        "ts-node": "^10.9.2",
+        "tsx": "^4.23.15",
         "typescript": "^7.0.2"
     },
     "dependencies": {
         "@sinclair/typebox": "^0.34.52",
         "@tak-ps/etl": "^11.5.1",
+        "@tak-ps/jsonata": "^2.5.0",
         "moment": "^2.31.0"
     }
 }

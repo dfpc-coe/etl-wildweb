@@ -1,16 +1,41 @@
 {
-    "version": "1.0",
+    "version": "1.1",
     "name": "WildWeb CAD",
-    "description": "Ingests wildland fire incident dispatch data from WildWeb CAD and posts incidents to the map.",
+    "description": "Ingests wildland fire incident dispatch data from WildWeb CAD. Incidents are written to CloudTAK Events with the resources assigned to each incident as Assignments.",
     "compute": {
         "memory": 512,
         "timeout": 60
     },
     "permissions": [
         {
-            "resource": "feature:*",
+            "resource": "event:create",
             "required": true,
-            "description": "WildWeb CAD posts wildland fire dispatch incidents to the map"
+            "description": "WildWeb CAD creates an Event for every dispatch incident"
+        },
+        {
+            "resource": "event:read",
+            "required": true,
+            "description": "WildWeb CAD indexes the Events it previously created when its cache has no record of an incident"
+        },
+        {
+            "resource": "event:update",
+            "required": true,
+            "description": "WildWeb CAD updates Events as incidents change"
+        },
+        {
+            "resource": "assignment:create",
+            "required": true,
+            "description": "WildWeb CAD assigns the resources of an incident to its Event"
+        },
+        {
+            "resource": "assignment:read",
+            "required": true,
+            "description": "WildWeb CAD reads the Assignments of an Event to reconcile them with the resources currently assigned"
+        },
+        {
+            "resource": "assignment:delete",
+            "required": true,
+            "description": "WildWeb CAD removes resources that were released from an incident"
         }
     ],
     "invocations": {

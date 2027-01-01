@@ -12,6 +12,17 @@
 
 ### Pending Release
 
+### v5.0.0 - 2027-01-01
+
+- :tada: **Breaking** Incidents are written as CloudTAK Events through the `@tak-ps/etl` Core SDK instead of map features - the Layer needs the `event:create`, `event:read`, `event:update`, `assignment:create`, `assignment:read` & `assignment:delete` permissions in place of `feature:*` and Layer styles no longer apply
+- :tada: Add the `EventType`, `EventIcon` & `Icons` inputs - `Icons` rows pick the type & icon of an Event with a JSONata query and default to the per incident type icons of the previous Layer styles
+- :tada: Add the `EventName` & `EventRemarks` template inputs, defaulting to the callsign & remarks of the previous Layer styles
+- :tada: Add the `IgnoredTypes` input, defaulting to the incident types the previous Layer styles deleted
+- :tada: File the NWCG Unique Fire Identifier (`YYYY-UNIT-NNNNNN`) of an incident as the `nwcg-ufi` external ID of its Event so other wildland fire sources can be matched to it
+- :tada: Resources assigned to an incident become Assignments on its Event
+- :rocket: An Event ends `IncidentRange` after its incident was reported, replacing the 8 hour stale time
+- :white_check_mark: Add unit tests & run them in CI
+
 ### v4.17.0 - 2026-12-25
 
 - :bug: Encode `CenterCode` when it is placed in a request path
